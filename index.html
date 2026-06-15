@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념 기반 학습 유니버스 (Concept-Based Learning Universe)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#070b16;--surf:#121829;--line:#252d44;--ink:#eef1f8;--ink2:#9aa3bd;--ink3:#5a6485;--concept:#7fd4ff;--theory:#b197fc;--practice:#4a9eff;--reflect:#7cc950;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px;}
+  .wrap{max-width:780px;width:100%;}
+  h1{font-size:26px;font-weight:800;line-height:1.3;}
+  h1 .en{display:block;font-size:14px;font-weight:600;color:var(--ink3);margin-top:4px;}
+  .sub{margin-top:14px;font-size:13.5px;line-height:1.75;color:var(--ink2);}
+  .sub b{color:var(--ink);}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;}
+  @media(max-width:620px){.cards{grid-template-columns:1fr;}}
+  .card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:inherit;transition:all .15s;display:block;}
+  .card:hover{border-color:var(--concept);transform:translateY(-2px);}
+  .card .tag{display:inline-block;font-size:10px;font-weight:800;color:#04101f;border-radius:6px;padding:2px 8px;}
+  .card.a .tag{background:var(--theory);}
+  .card.b .tag{background:#f0b429;}
+  .card h2{font-size:16px;font-weight:800;margin:10px 0 6px;}
+  .card p{font-size:12px;line-height:1.65;color:var(--ink2);}
+  .card .go{margin-top:12px;font-size:12px;font-weight:700;color:var(--concept);}
+  .meta{margin-top:30px;font-size:11.5px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:16px;}
+  .legend{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ink2);}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌌 개념 기반 학습 유니버스
+    <span class="en">Concept-Based Learning Universe · 산소화(Oxygenation) · 소아</span>
+  </h1>
+  <p class="sub">
+    <b>핵심개념(산소화)</b>을 중심으로 <b>이론 → 가상실습 → 임상판단(NCJMM) → 역량(QSEN) → 성찰·배포</b>가
+    하나의 학습경로로 <b>연결</b>되는 Concept-Based Learning 구조를 보여주는 인터랙티브 시각자료.
+    엔진 근거는 <b>ALE v8</b>(개념 체크리스트 C1–C5 · LLM 이진추출 → matched/total 투명채점 · Bloom · BKT/ZPD · SM-2 유지 · 교수자 HITL).
+    2026 한국아동간호학회 발표용.
+  </p>
+
+  <div class="cards">
+    <a class="card a" href="07_개념기반학습유니버스_A_통합3단계.html">
+      <span class="tag">A · 통합 3단계</span>
+      <h2>통합 3단계 (권장)</h2>
+      <p>5궤도를 3개 밴드(이론·가상실습·성찰·역량)로 압축. NCJMM 6단계는 임상판단 노드의 위성으로 묶어 가독성↑. 정적 그림·포스터에 적합.</p>
+      <div class="go">열기 →</div>
+    </a>
+    <a class="card b" href="07_개념기반학습유니버스_B_5층점진표시.html">
+      <span class="tag">B · 5층 점진</span>
+      <h2>5층 점진 표시</h2>
+      <p>5궤도 디테일 유지 + 단계 칩(이론·실습·성찰) 토글 + 🎬 순차 펼치기. 구두 발표에서 층을 한 단계씩 드러낼 때 유리.</p>
+      <div class="go">열기 →</div>
+    </a>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--concept)"></i>핵심개념</span>
+    <span><i class="dot" style="background:var(--theory)"></i>이론</span>
+    <span><i class="dot" style="background:var(--practice)"></i>가상실습</span>
+    <span><i class="dot" style="background:#f0b429"></i>임상판단</span>
+    <span><i class="dot" style="background:#2bc4a8"></i>역량</span>
+    <span><i class="dot" style="background:var(--reflect)"></i>성찰·배포</span>
+  </div>
+
+  <div class="meta">
+    공통 기능: 개념 전이 · 안전 게이트 · 위성속도 조절 · 맥락 렌즈(문화·언어·가족·문해력) · 감별 90° / 오류 180°.<br>
+    설계 출처: NursingXR / Blessvia Health Campus taxonomy + Phase 1 v2 연구 · 엔진: ALE v8.<br>
+    © 2026 Ji-Young Yeo. 학술 발표용 시각자료.
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념 기반 학습 유니버스 — 산소화 · 소아 (B: 5층 점진 표시)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b16; --surf:#121829; --line:#252d44;
+    --ink:#eef1f8; --ink2:#9aa3bd; --ink3:#5a6485;
+    --theory:#b197fc; --practice:#4a9eff; --judgment:#f0b429; --competency:#2bc4a8; --reflect:#7cc950;
+    --concept:#7fd4ff; --lens:#ff8fb3; --transfer:#5ad1e8; --moon:#e2555a; --error:#e2555a; --diff:#e8920c;
+    --m0:#5a6485; --m1:#e8920c; --m2:#f0b429; --m3:#7cc950; --m4:#0f9d58;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;}
+  .app{display:flex;flex-direction:column;height:100vh;}
+  .topbar{display:flex;align-items:center;gap:12px;padding:12px 22px;border-bottom:1px solid var(--line);flex-shrink:0;}
+  .brand{font-weight:800;font-size:15px;line-height:1.3;}
+  .brand .ver{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;color:#04101f;background:var(--judgment);border-radius:6px;padding:1px 7px;vertical-align:middle;}
+  .brand small{display:block;font-weight:500;font-size:10.5px;color:var(--ink3);margin-top:2px;max-width:780px;}
+  .ctrl{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+  .pgnum{font-size:12px;color:var(--ink3);font-weight:600;margin-right:4px;}
+  button{font-family:'Inter';font-weight:600;font-size:12.5px;border:none;border-radius:999px;padding:8px 14px;cursor:pointer;transition:all .15s;}
+  button:active{transform:scale(.96);}
+  .btn-p{background:var(--practice);color:#04101f;}
+  .btn-g{background:var(--surf);color:var(--ink2);border:1px solid var(--line);}
+  .btn-t{background:var(--transfer);color:#04101f;}
+  .btn-m{background:var(--moon);color:#fff;}
+  .btn-s{background:#1a2138;color:var(--moon);border:1px solid var(--moon);}
+  .ph{display:flex;gap:5px;align-items:center;padding:3px 7px;border-radius:999px;background:#0d1322;border:1px solid var(--line);}
+  .ph .lbl{font-size:9px;color:var(--ink3);font-weight:700;padding-left:3px;}
+  .chip{font-size:11px;font-weight:700;border:none;border-radius:999px;padding:5px 10px;cursor:pointer;}
+  .chip.t{background:var(--theory);color:#1a1030;}
+  .chip.pr{background:var(--practice);color:#04101f;}
+  .chip.rf{background:var(--reflect);color:#04101f;}
+  .body{flex:1;display:flex;min-height:0;}
+  .gcol{flex:1;min-width:0;position:relative;overflow:hidden;}
+  #scene{width:100%;height:100%;display:block;}
+  .side{width:330px;border-left:1px solid var(--line);background:var(--surf);padding:16px 18px;overflow-y:auto;}
+  .side h2{font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 8px;}
+  .side h2:first-child{margin-top:0;}
+  .orow{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:10px;margin-bottom:6px;background:var(--bg);border:1px solid var(--line);font-size:11.5px;}
+  .orow .sw{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+  .orow .nm{flex:1;font-weight:600;}
+  .orow .di{font-size:9.5px;color:var(--ink3);text-align:right;}
+  .casebox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:11.5px;line-height:1.65;color:var(--ink2);}
+  .casebox b{color:var(--ink);}
+  .casebox .tag{display:inline-block;background:#1a2138;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:2px 3px 0 0;font-size:10px;color:var(--concept);font-weight:600;}
+  .casebox .tag.rel{color:var(--ink2);}
+  .casebox .tag.eng{color:var(--judgment);}
+  .casebox .tag.tr{color:var(--transfer);}
+  .legend{position:absolute;left:18px;bottom:16px;background:rgba(18,24,41,.92);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:11px;color:var(--ink2);line-height:1.85;backdrop-filter:blur(4px);}
+  .legend .k{display:inline-block;width:22px;border-top-width:2px;border-top-style:solid;vertical-align:middle;margin-right:6px;}
+  .legend b{color:var(--ink);}
+  .ncjmm{position:absolute;right:18px;top:14px;background:rgba(18,24,41,.92);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:10.5px;color:var(--ink2);line-height:1.7;backdrop-filter:blur(4px);max-width:200px;}
+  .ncjmm b{color:var(--ink);display:block;margin-bottom:5px;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);}
+  .ncjmm .step{display:flex;gap:7px;align-items:baseline;margin-bottom:2px;}
+  .ncjmm .step .no{width:14px;height:14px;border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#04101f;}
+  .ncjmm .eng{margin-top:7px;padding-top:6px;border-top:1px solid var(--line);font-size:9px;color:var(--ink3);line-height:1.55;}
+  .ncjmm .eng b{display:inline;text-transform:none;letter-spacing:0;color:var(--judgment);font-size:9px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">🌌 개념 기반 학습 유니버스<span class="ver">B · 5층 점진</span>
+      <span style="color:var(--ink3);font-weight:600;font-size:12px"> · 산소화(Oxygenation) · 소아</span>
+      <small>중심 = 핵심개념 · 5궤도 = 개념이 수행으로 번역되는 단계(이론→가상실습→임상판단→역량→성찰·배포) · 단계 칩으로 이론→실습→성찰 층을 펼치고/접기 · 위성 = 안전제약/세부 · 🔄전이</small>
+    </div>
+    <div class="ctrl">
+      <span class="pgnum" id="pgnum">개념에서 출발</span>
+      <button class="btn-p" id="play">🚀 항해</button>
+      <button class="btn-g" id="step">한 단계</button>
+      <div class="ph">
+        <span class="lbl">단계</span>
+        <button class="chip t" id="ph_theory">이론</button>
+        <button class="chip pr" id="ph_practice">실습</button>
+        <button class="chip rf" id="ph_reflect">성찰</button>
+        <button class="btn-g" id="seq" style="padding:5px 9px;font-size:11px">🎬 순차</button>
+      </div>
+      <button class="btn-t" id="transfer">🔄 전이</button>
+      <button class="btn-s" id="gate">🛡 게이트</button>
+      <button class="btn-m" id="moonspd">🛰 위성: 보통</button>
+      <button class="btn-g" id="reset">처음</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="gcol">
+      <svg id="scene"></svg>
+      <div class="ncjmm" id="ncjmm"></div>
+      <div class="legend">
+        <div><span class="k" style="border-color:var(--practice)"></span><b>학습경로</b> 개념→이론→가상실습→판단→역량→성찰</div>
+        <div><span class="k" style="border-color:var(--transfer);border-top-style:dotted"></span><b>개념 전이</b> 같은 산소화 개념 → 신생아·성인·노인</div>
+        <div><span class="k" style="border-color:var(--diff);border-top-style:dashed"></span><b>감별</b> 90° (천식·세기관지염·크룹)</div>
+        <div><span class="k" style="border-color:var(--error);border-top-style:dashed"></span><b>오류</b> 180° (질환명 암기·발열만·블랙박스 채점)</div>
+        <div><span class="k" style="border-color:var(--moon);border-top-style:dotted"></span><b>위성</b> 안전제약·세부개념</div>
+        <div><span class="k" style="border-color:var(--lens);border-top-style:dotted"></span><b>맥락 렌즈</b> 문화·언어·가족·문해력</div>
+      </div>
+    </div>
+    <div class="side">
+      <h2>🫁 관통 핵심개념</h2>
+      <div class="casebox">
+        <b>산소화 (Oxygenation)</b> — 영아 폐렴(10개월·RR 56)<br>
+        환기·확산·관류로 조직에 산소를 전달하는 개념. 질환명이 아니라 <b>개념 체크리스트 C1–C5</b>로 학습을 추적한다.
+        <div style="margin-top:6px">
+          <span class="tag">C1 정의</span><span class="tag">C2 위험단서</span><span class="tag">C3 V/Q 병태생리</span><span class="tag">C4 감별·우선순위</span><span class="tag">C5 임상적용</span>
+        </div>
+        <div style="margin-top:6px">관련 개념:
+          <span class="tag rel">감염</span><span class="tag rel">체액균형</span><span class="tag rel">체온조절</span><span class="tag rel">가족중심</span><span class="tag rel">안전</span>
+        </div>
+        <div style="margin-top:7px;font-size:10.5px;color:var(--ink3)">
+          단계 칩(<b style="color:var(--theory)">이론</b>·<b style="color:var(--practice)">실습</b>·<b style="color:var(--reflect)">성찰</b>)으로 층을 하나씩 펼치며 <b>개념이 단계를 연결</b>하는 과정을 단계적으로 설명할 수 있다.
+        </div>
+        <div style="margin-top:7px;font-size:10.5px;color:var(--ink3)">
+          엔진: <b class="eng" style="color:var(--judgment)">ALE v8</b> · 가중 QSEN <span class="tag eng">Safety .50</span><span class="tag eng">PCC .30</span><span class="tag eng">Info .20</span>
+        </div>
+        <div style="margin-top:7px;font-size:10.5px;color:var(--ink3)">
+          전이: <span class="tag tr">신생아 TTN</span><span class="tag tr">성인 COPD/PE</span><span class="tag tr">노인 흡인·허약</span>
+        </div>
+      </div>
+      <h2>🛰 학습경로 궤도 (안=개념, 밖=배포)</h2>
+      <div id="orbits"></div>
+      <h2>📊 단계별 진행 (Mastery)</h2>
+      <div id="mlist"></div>
+    </div>
+  </div>
+</div>
+<script>
+// ════════════════════════════════════════════════════════════
+//  개념 기반 학습 유니버스 — B안: 5층 + 단계별 점진 표시(progressive reveal)
+//  중심 = 핵심개념 산소화(Oxygenation). 궤도 1→5 = 개념이 수행으로 번역되는 단계.
+//  단계 칩으로 Learning Phase(이론 / 가상실습 / 성찰)를 펼치고 접으며 연계를 단계적으로 설명.
+//    Phase theory  = 궤도1(이론)
+//    Phase practice= 궤도2(가상실습)+궤도3(임상판단)+궤도4(역량)
+//    Phase reflect = 궤도5(성찰·복습·배포)
+//  엔진: ALE v8 / 앵커: 영아 폐렴 / 전이: 신생아·성인·노인
+// ════════════════════════════════════════════════════════════
+
+const PLANETS={
+  // 궤도1 ① 이론 (theory)
+  c1_def:   {label:'C1 정의(조직 산소전달)', stage:1, ang:200, size:15, rep:true, moons:['환기·확산·관류']},
+  c2_cue:   {label:'C2 위험단서',            stage:1, ang:138, size:13},
+  c3_path:  {label:'C3 V/Q 병태생리',        stage:1, ang:292, size:13},
+  c4_diff:  {label:'C4 감별·우선순위',       stage:1, ang:342, size:13},
+  // 궤도2 ② 가상실습 (practice)
+  vp_socratic:{label:'소크라테스 대화',   stage:2, ang:205, size:15, rep:true},
+  vp_extract: {label:'이진추출 [EVAL]',   stage:2, ang:152, size:13, moons:['LLM=추출기']},
+  vp_chart:   {label:'차트·모니터(RR56)',  stage:2, ang:300, size:12},
+  vp_caregiver:{label:'보호자 대화',       stage:2, ang:44,  size:12, lens:true},
+  // 궤도3 ③ 임상판단 (practice)
+  ncj_rec:  {label:'단서 인식',     stage:3, ang:198, size:11},
+  ncj_ana:  {label:'단서 분석',     stage:3, ang:238, size:11},
+  ncj_pri:  {label:'가설 우선순위', stage:3, ang:282, size:14, rep:true},
+  ncj_gen:  {label:'중재 도출',     stage:3, ang:330, size:11},
+  ncj_act:  {label:'수행',          stage:3, ang:18,  size:11},
+  ncj_eval: {label:'결과 평가',     stage:3, ang:68,  size:11},
+  // 궤도4 ④ 역량 (practice)
+  score_tr: {label:'투명채점 matched/total', stage:4, ang:205, size:15, rep:true},
+  c5_level: {label:'C5 임상적용 L1–5',  stage:4, ang:252, size:13, moons:['근거·구조·한계']},
+  qsen_w:   {label:'가중 QSEN',        stage:4, ang:300, size:14, moons:['Safety.5/PCC.3/Info.2']},
+  bkt:      {label:'BKT·ZPD 지식추적', stage:4, ang:346, size:12},
+  safety_g: {label:'안전 게이트',       stage:4, ang:150, size:13, safe:true, moons:['중재=안전제약']},
+  // 궤도5 ⑤ 성찰·복습·배포 (reflect)
+  reflect:  {label:'성찰·디브리핑',      stage:5, ang:200, size:13},
+  remediat: {label:'적응 복습(약한 개념)', stage:5, ang:246, size:14, rep:true},
+  retention:{label:'유지 SM-2',         stage:5, ang:296, size:13, moons:['1→3→7→14→30일']},
+  faculty:  {label:'교수자 배포 승인',   stage:5, ang:346, size:13, moons:['HITL']},
+  dashboard:{label:'역량 대시보드',      stage:5, ang:120, size:12},
+};
+
+const GHOST={
+  gh_asthma:  {label:'천식',         stage:3, ang:118, size:11, kind:'diff'},
+  gh_bronchio:{label:'세기관지염',   stage:3, ang:95,  size:11, kind:'diff'},
+  gh_croup:   {label:'크룹',         stage:3, ang:62,  size:10, kind:'diff'},
+  err_memo:   {label:'질환명 암기',  stage:1, ang:38,  size:12, kind:'oppose'},
+  err_fever:  {label:'발열만 보기',  stage:3, ang:158, size:12, kind:'oppose'},
+  err_black:  {label:'LLM 직접채점(블랙박스)', stage:4, ang:102, size:13, kind:'oppose'},
+};
+
+const TRANSFER=[
+  {label:'신생아 · TTN', ang:25,  hot:true},
+  {label:'아동 · 천식',  ang:92},
+  {label:'성인 · COPD/PE', ang:158},
+  {label:'노인 · 흡인·허약', ang:222},
+  {label:'주산기 · 가사', ang:295},
+];
+
+const REASON=[
+  ['SUN','c1_def'],
+  ['c1_def','vp_socratic'], ['c2_cue','vp_extract'], ['c3_path','vp_chart'], ['c4_diff','vp_caregiver'],
+  ['vp_socratic','ncj_rec'], ['vp_extract','ncj_ana'], ['vp_chart','ncj_pri'],
+  ['ncj_pri','score_tr'], ['ncj_act','c5_level'], ['ncj_eval','qsen_w'], ['ncj_gen','safety_g'],
+  ['score_tr','reflect'], ['c5_level','remediat'], ['qsen_w','dashboard'], ['safety_g','faculty'],
+  ['remediat','SUN'], ['retention','SUN'],
+];
+const DIFF=[['ncj_pri','gh_asthma'],['ncj_pri','gh_bronchio'],['c4_diff','gh_croup']];
+const OPPOSE=[['err_memo','c1_def'],['err_fever','ncj_pri'],['err_black','score_tr']];
+
+let transferOn=false, gateOn=false;
+const MOONSPD=[{l:'보통',v:1},{l:'빠름',v:2.4},{l:'정지',v:0},{l:'느림',v:0.35}];
+let moonIdx=0;
+
+// ── 단계(Phase) 표시 상태 ──
+function phaseOf(stage){ return stage===1?'theory':stage===5?'reflect':'practice'; }
+let phaseOn={theory:true,practice:true,reflect:true};
+const SEQ=[{theory:0,practice:0,reflect:0},{theory:1,practice:0,reflect:0},{theory:1,practice:1,reflect:0},{theory:1,practice:1,reflect:1}];
+let seqStep=3;
+function nodeVisible(id){ if(id==='SUN'||id==='judgment')return true; const p=PLANETS[id]||GHOST[id]; if(!p)return true; return !!phaseOn[phaseOf(p.stage)]; }
+
+const ORDER=[
+  'c1_def','c2_cue','c3_path','c4_diff',
+  'vp_socratic','vp_extract','vp_chart','vp_caregiver',
+  'ncj_rec','ncj_ana','ncj_pri','ncj_gen','ncj_act','ncj_eval',
+  'score_tr','c5_level','qsen_w','bkt','safety_g',
+  'reflect','remediat','retention','faculty','dashboard',
+  'judgment'
+];
+const STAGE_NAME={1:'① 이론 미세학습',2:'② 가상환자 실습',3:'③ 임상판단 추적(NCJMM)',4:'④ 역량 피드백',5:'⑤ 성찰·복습·배포'};
+const STAGE_COL ={1:'var(--theory)',2:'var(--practice)',3:'var(--judgment)',4:'var(--competency)',5:'var(--reflect)'};
+const MCOL=['#5a6485','#e8920c','#f0b429','#7cc950','#0f9d58'];
+const MNAME=['미시작','Attempted','Familiar','Proficient','Mastered'];
+
+const PATH_STEPS=[
+  {no:'1',col:'var(--theory)',    t:'이론 미세학습'},
+  {no:'2',col:'var(--practice)',  t:'가상환자 실습'},
+  {no:'3',col:'var(--judgment)',  t:'임상판단 추적'},
+  {no:'4',col:'var(--competency)',t:'역량 피드백'},
+  {no:'5',col:'var(--reflect)',   t:'성찰·복습·배포'},
+];
+
+let mastery={}, pos=-1, t=0, playing=false, timer=null;
+function init(){mastery={};Object.keys(PLANETS).forEach(k=>mastery[k]=0);mastery.judgment=0;pos=-1;transferOn=false;gateOn=false;
+  phaseOn={theory:true,practice:true,reflect:true};seqStep=3;
+  document.getElementById('transfer').style.opacity=1;document.getElementById('gate').style.opacity=1;updateChips();}
+
+const svg=document.getElementById('scene');
+let W=900,H=640,CX=450,CY=320;
+function rsz(){const r=svg.getBoundingClientRect();W=r.width||900;H=r.height||640;CX=W/2;CY=H/2;svg.setAttribute('viewBox','0 0 '+W+' '+H);}
+addEventListener('resize',rsz);rsz();
+function loop(){t+=.03;draw();requestAnimationFrame(loop);}
+
+function orbitR(stg){ const base=Math.min(W,H)*0.079; return base*stg + 34; }
+function planetPos(id){
+  if(id==='SUN'||id==='judgment')return{x:CX,y:CY,r:0};
+  const p=PLANETS[id]||GHOST[id]; if(!p)return{x:CX,y:CY};
+  const r=orbitR(p.stage);
+  const speed=(6-p.stage)*0.045;
+  const a=(p.ang*Math.PI/180)+t*speed*0.20;
+  return {x:CX+Math.cos(a)*r, y:CY+Math.sin(a)*r, ang:a, r:r};
+}
+function transferPos(tr){
+  const r=orbitR(5)+Math.min(W,H)*0.052;
+  const a=(tr.ang*Math.PI/180)+t*0.06;
+  return {x:CX+Math.cos(a)*r, y:CY+Math.sin(a)*r};
+}
+function moonPos(host, idx, total){
+  const hp=planetPos(host), p=PLANETS[host];
+  const mr=p.size+17;
+  const a=(idx/total)*Math.PI*2 + t*0.9*MOONSPD[moonIdx].v;
+  return {x:hp.x+Math.cos(a)*mr, y:hp.y+Math.sin(a)*mr};
+}
+function L(x1,y1,x2,y2,col,w,dash,op){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'" ':'')+'opacity="'+(op||1)+'"/>';}
+
+function draw(){
+  const pulse=1+Math.sin(t*2)*.05;
+  let s='';
+  for(let i=0;i<55;i++){const sx=(i*97+30)%W,sy=(i*53+20)%H,tw=0.3+0.5*Math.abs(Math.sin(t*2+i));s+='<circle cx="'+sx+'" cy="'+sy+'" r="0.8" fill="#fff" opacity="'+tw*0.4+'"/>';}
+
+  // 맥락 렌즈 (practice 단계가 켜져 있을 때만)
+  if(phaseOn.practice){
+    const eqR=(orbitR(2)+orbitR(4))/2;
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+eqR+'" fill="none" stroke="var(--lens)" stroke-width="'+(orbitR(4)-orbitR(2))+'" stroke-dasharray="2 12" opacity="0.05"/>';
+    s+='<text x="'+(CX+Math.cos(-0.35)*eqR)+'" y="'+(CY+Math.sin(-0.35)*eqR)+'" text-anchor="middle" font-size="8" font-weight="700" fill="var(--lens)" opacity="0.5">맥락 렌즈(문화·언어·가족·문해력)</text>';
+  }
+
+  // 궤도 링 (해당 phase 켜진 것만)
+  for(let o=5;o>=1;o--){ if(!phaseOn[phaseOf(o)])continue; const r=orbitR(o);
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+r+'" fill="none" stroke="'+STAGE_COL[o]+'" stroke-width="1.1" stroke-dasharray="3 7" opacity="0.32"/>';
+    s+='<text x="'+CX+'" y="'+(CY-r-5)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+STAGE_COL[o]+'" opacity="0.82">'+STAGE_NAME[o]+'</text>';
+  }
+
+  // 관계 선 (양끝 노드가 보일 때만)
+  REASON.forEach(([a,b])=>{ if(!(nodeVisible(a)&&nodeVisible(b)))return; const pa=planetPos(a),pb=planetPos(b);
+    const hot=(pos>=0&&(ORDER[pos]===a||ORDER[pos]===b));
+    s+=L(pa.x,pa.y,pb.x,pb.y,'var(--practice)',hot?2.6:1.5,null,hot?0.85:0.38);});
+  DIFF.forEach(([a,b])=>{ if(!(nodeVisible(a)&&nodeVisible(b)))return; const pa=planetPos(a),pb=planetPos(b);s+=L(pa.x,pa.y,pb.x,pb.y,'var(--diff)',1,'4 4',0.4);});
+  OPPOSE.forEach(([a,b])=>{ if(!(nodeVisible(a)&&nodeVisible(b)))return; const pa=planetPos(a),pb=planetPos(b);s+=L(pa.x,pa.y,pb.x,pb.y,'var(--error)',1.2,'5 4',0.5);});
+
+  // 개념 전이
+  if(transferOn){
+    TRANSFER.forEach(tr=>{const tp=transferPos(tr);const col=tr.hot?'var(--transfer)':'#3a6b78';
+      s+=L(CX,CY,tp.x,tp.y,'var(--transfer)',tr.hot?1.4:0.8,'2 5',tr.hot?0.7:0.35);
+      s+='<circle cx="'+tp.x+'" cy="'+tp.y+'" r="'+(tr.hot?12:9)+'" fill="#0c2630" stroke="var(--transfer)" stroke-width="'+(tr.hot?1.4:0.9)+'" stroke-dasharray="3 2" opacity="'+(tr.hot?1:0.6)+'"/>';
+      s+='<text x="'+tp.x+'" y="'+(tp.y+(tr.hot?24:20))+'" text-anchor="middle" font-size="'+(tr.hot?9.5:8.5)+'" font-weight="700" fill="'+col+'">'+tr.label+'</text>';
+    });
+    s+='<text x="'+CX+'" y="'+(CY+orbitR(5)+Math.min(W,H)*0.052+44)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--transfer)" opacity="0.85">같은 산소화 개념 · 다른 생애주기 (전이)</text>';
+  }
+
+  // 핵(핵심개념: 산소화)
+  const jm=mastery.judgment, sunC=jm>=3?'#ffd43b':'var(--concept)';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+(40*pulse)+'" fill="'+sunC+'" opacity="0.13"/>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+(30*pulse)+'" fill="'+sunC+'" opacity="0.26"/>';
+  s+='<circle cx="'+CX+'" cy="'+CY+'" r="28" fill="#0a2433" stroke="'+sunC+'" stroke-width="2.5"/>';
+  s+='<text x="'+CX+'" y="'+(CY-4)+'" text-anchor="middle" font-size="12.5" font-weight="800" fill="'+sunC+'">산소화</text>';
+  s+='<text x="'+CX+'" y="'+(CY+8)+'" text-anchor="middle" font-size="8" fill="#7fd4ff">소아·영아</text>';
+  if(jm>0)s+='<text x="'+CX+'" y="'+(CY+42)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+MCOL[jm]+'">'+(jm>=3?'전이 가능한 개념 숙달':MNAME[jm])+'</text>';
+
+  // 감별·오류 (보이는 것만)
+  Object.keys(GHOST).forEach(id=>{ if(!nodeVisible(id))return; const gp=planetPos(id),G=GHOST[id];const gc=G.kind==='diff'?'var(--diff)':'var(--error)';
+    s+='<circle cx="'+gp.x+'" cy="'+gp.y+'" r="'+G.size+'" fill="'+gc+'" opacity="0.30" stroke="'+gc+'" stroke-width="1" stroke-dasharray="3 2"/>';
+    s+='<text x="'+gp.x+'" y="'+(gp.y+G.size+12)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+gc+'">'+G.label+'</text>';
+    if(G.kind==='diff')s+='<text x="'+gp.x+'" y="'+(gp.y+G.size+22)+'" text-anchor="middle" font-size="7.5" fill="#5a6485">감별 90°</text>';
+    if(G.kind==='oppose')s+='<text x="'+gp.x+'" y="'+(gp.y+G.size+22)+'" text-anchor="middle" font-size="7.5" fill="#5a6485">↔ 오류 180°</text>';
+  });
+
+  // 행성 + 위성 (보이는 것만)
+  Object.keys(PLANETS).forEach(id=>{ if(!nodeVisible(id))return;
+    const p=PLANETS[id],pp=planetPos(id),m=mastery[id];
+    const basec=p.lens?'var(--lens)':STAGE_COL[p.stage];
+    const col=m>0?MCOL[m]:basec;
+    const active=pos>=0&&pos<ORDER.length&&ORDER[pos]===id;
+
+    if(p.moons){
+      const mr=p.size+17, isSafe=!!p.safe;
+      const moonGlow=(gateOn&&isSafe);
+      s+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+mr+'" fill="none" stroke="var(--moon)" stroke-width="'+(moonGlow?1.3:0.5)+'" stroke-dasharray="1 4" opacity="'+(moonGlow?0.7:0.3)+'"/>';
+      p.moons.forEach((mn,i)=>{const mp=moonPos(id,i,p.moons.length);
+        const mcol=isSafe?'var(--moon)':'var(--theory)';
+        s+='<circle cx="'+mp.x+'" cy="'+mp.y+'" r="'+(moonGlow?5.5:4.3)+'" fill="'+mcol+'" opacity="'+(moonGlow?1:0.8)+'"/>';
+        s+='<text x="'+mp.x+'" y="'+(mp.y-7)+'" text-anchor="middle" font-size="7" font-weight="600" fill="'+mcol+'">'+(isSafe?'🛡':'')+mn+'</text>';
+      });
+    }
+    if(active)s+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+((p.size+9)*pulse)+'" fill="'+col+'" opacity="0.2"/>';
+    s+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+p.size+'" fill="'+col+'" opacity="'+(m>0?1:0.62)+'" stroke="'+col+'" stroke-width="1"/>';
+    if(p.lens)s+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+(p.size+4)+'" fill="none" stroke="var(--lens)" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.7"/>';
+    if(p.rep)s+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+(p.size+5)+'" fill="none" stroke="#fff" stroke-width="0.6" opacity="0.45"/>';
+    if(m>0){const circ=2*Math.PI*(p.size+4);s+='<circle cx="'+pp.x+'" cy="'+pp.y+'" r="'+(p.size+4)+'" fill="none" stroke="'+MCOL[m]+'" stroke-width="2.5" stroke-dasharray="'+(circ*m/4)+' '+circ+'" stroke-dashoffset="'+(circ*0.25)+'" stroke-linecap="round" transform="rotate(-90 '+pp.x+' '+pp.y+')"/>';}
+    s+='<text x="'+pp.x+'" y="'+(pp.y+p.size+13)+'" text-anchor="middle" font-size="9.3" font-weight="700" fill="'+(m>0?'#eef1f8':'#9aa3bd')+'">'+p.label+(m>=4?' ★':'')+'</text>';
+  });
+
+  // 학습자 우주선 (현재 노드가 보일 때만)
+  if(pos>=0&&pos<ORDER.length){const cur=ORDER[pos];
+    if(cur==='judgment'||nodeVisible(cur)){
+      const cp=(cur==='judgment')?{x:CX,y:CY}:planetPos(cur);
+      const off=(cur==='judgment'?42:(PLANETS[cur]?PLANETS[cur].size+22:22));
+      s+='<text x="'+cp.x+'" y="'+(cp.y-off+Math.sin(t*3)*2)+'" text-anchor="middle" font-size="17">🚀</text>';}}
+
+  svg.innerHTML=s;
+}
+
+function renderPath(){
+  let h='<b>NursingXR Campus 학습경로</b>';
+  PATH_STEPS.forEach(st=>{h+='<div class="step"><span class="no" style="background:'+st.col+'">'+st.no+'</span><span>'+st.t+'</span></div>';});
+  h+='<div class="eng">엔진 <b>ALE v8</b> · 개념체크리스트 C1–C5 · LLM 이진추출 → 코드 matched/total 투명채점 · Bloom 분리 · BKT/ZPD · SM-2 유지 · 교수자 HITL 배포</div>';
+  document.getElementById('ncjmm').innerHTML=h;
+}
+function renderOrbits(){
+  let h='';
+  [1,2,3,4,5].forEach(o=>{const ps=Object.keys(PLANETS).filter(id=>PLANETS[id].stage===o);
+    h+='<div class="orow"><span class="sw" style="background:'+STAGE_COL[o]+'"></span><span class="nm">'+STAGE_NAME[o]+'</span><span class="di">'+ps.map(id=>PLANETS[id].label).join('·')+'</span></div>';});
+  h+='<div class="orow" style="background:#0a2433;border-color:#7fd4ff"><span class="sw" style="background:#ffd43b"></span><span class="nm">☀ 산소화 핵심개념 (중심)</span><span class="di">전이 가능한 이해</span></div>';
+  document.getElementById('orbits').innerHTML=h;
+}
+function renderM(){
+  document.getElementById('mlist').innerHTML=ORDER.map(id=>{const m=mastery[id],lab=id==='judgment'?'산소화 개념 숙달(전이)':PLANETS[id].label;
+    return '<div class="orow"><span class="sw" style="background:'+MCOL[m]+'"></span><span class="nm">'+lab+'</span><span class="di">'+MNAME[m]+'</span></div>';}).join('');
+}
+function updatePos(){const el=document.getElementById('pgnum');
+  if(pos<0)el.textContent='개념에서 출발';
+  else if(pos>=ORDER.length)el.textContent='🎯 전이 가능한 개념 숙달!';
+  else{const cur=ORDER[pos];const lab=cur==='judgment'?'산소화 개념 숙달':PLANETS[cur].label;el.textContent='항해 중: '+lab+' ('+MNAME[mastery[cur]]+')';}
+}
+function updateChips(){
+  document.getElementById('ph_theory').style.opacity=phaseOn.theory?1:0.32;
+  document.getElementById('ph_practice').style.opacity=phaseOn.practice?1:0.32;
+  document.getElementById('ph_reflect').style.opacity=phaseOn.reflect?1:0.32;
+}
+function step(){if(pos<0)pos=0;const cur=ORDER[pos];
+  if(mastery[cur]<3)mastery[cur]++;
+  else if(pos<ORDER.length-1)pos++;
+  else mastery.judgment=Math.min(4,mastery.judgment+1);
+  updatePos();renderM();}
+function play(){if(playing){stop();return;}playing=true;document.getElementById('play').textContent='⏸ 정지';
+  timer=setInterval(()=>{if(pos>=ORDER.length-1&&mastery.judgment>=3){stop();return;}step();},620);}
+function stop(){playing=false;clearInterval(timer);document.getElementById('play').textContent='🚀 항해';}
+function reset(){stop();init();updatePos();renderM();}
+document.getElementById('play').onclick=play;
+document.getElementById('step').onclick=()=>{stop();step();};
+document.getElementById('ph_theory').onclick=()=>{phaseOn.theory=!phaseOn.theory;updateChips();};
+document.getElementById('ph_practice').onclick=()=>{phaseOn.practice=!phaseOn.practice;updateChips();};
+document.getElementById('ph_reflect').onclick=()=>{phaseOn.reflect=!phaseOn.reflect;updateChips();};
+document.getElementById('seq').onclick=()=>{seqStep=(seqStep+1)%4;phaseOn={theory:!!SEQ[seqStep].theory,practice:!!SEQ[seqStep].practice,reflect:!!SEQ[seqStep].reflect};updateChips();};
+document.getElementById('transfer').onclick=()=>{transferOn=!transferOn;document.getElementById('transfer').style.opacity=transferOn?0.6:1;};
+document.getElementById('gate').onclick=()=>{gateOn=!gateOn;document.getElementById('gate').style.opacity=gateOn?0.6:1;};
+document.getElementById('moonspd').onclick=()=>{moonIdx=(moonIdx+1)%MOONSPD.length;document.getElementById('moonspd').textContent='🛰 위성: '+MOONSPD[moonIdx].l;};
+document.getElementById('reset').onclick=reset;
+init();renderPath();renderOrbits();renderM();updatePos();loop();
+</script>
+</body>
+</html>
